@@ -1,0 +1,35 @@
+name: Build Godot UI
+
+on:
+  push:
+    branches:
+      - godot-ui
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Build PenguinMod
+        env:
+          CI: true
+          NODE_ENV: production
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: npm run build
+      - name: Package editor
+        run: zip -qr penguinmod-godot-ui.zip build
+      - name: Upload build ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: penguinmod-godot-ui
+          path: penguinmod-godot-ui.zip
+          if-no-files-found: error
