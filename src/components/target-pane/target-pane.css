@@ -20,3 +20,23 @@
 [dir="rtl"] .stage-selector-wrapper {
     margin-right: calc($space / 2);
 }
+
+
+/* Scene dock presentation when embedded in the Godot-style editor shell */
+.target-pane:global(.godot-scene-target-pane) {
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    gap: 8px;
+}
+
+.target-pane:global(.godot-scene-target-pane) .stage-selector-wrapper {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 7px;
+    border: 1px solid #3b3e45;
+    border-radius: 5px;
+    background: #202328;
+}
