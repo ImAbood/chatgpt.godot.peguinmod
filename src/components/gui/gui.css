@@ -388,3 +388,170 @@ $fade-out-distance: 15px;
     /* if the user-specified background color can't be understood by the browser, default to white */
     background-color: white;
 }
+
+
+/* -------------------------------------------------------------------------
+   Godot-inspired editor skin
+   Keep PenguinMod's existing editor components and behavior intact.
+   ------------------------------------------------------------------------- */
+.page-wrapper {
+    background: #1e1f22;
+    color: #e6e6e6;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.body-wrapper {
+    background: #202226;
+}
+
+.flex-wrapper {
+    gap: 0;
+    padding: 8px;
+    background: #1e1f22;
+}
+
+.editor-wrapper {
+    min-width: 0;
+    margin-right: 8px;
+    overflow: hidden;
+    border: 1px solid #3b3e45;
+    border-radius: 7px;
+    background: #25272c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+}
+
+.tab-list {
+    width: 100%;
+    height: 42px;
+    padding: 0 8px;
+    align-items: stretch;
+    gap: 3px;
+    background: #292c32;
+    border-bottom: 1px solid #3b3e45 !important;
+}
+
+.tab {
+    height: 100%;
+    min-width: 92px;
+    margin: 0 !important;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 5px 5px 0 0;
+    background: transparent;
+    color: #aeb4bf;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .15px;
+    transition: background .12s ease, color .12s ease;
+}
+
+.tab:hover {
+    background: #343840;
+    color: #f2f4f8;
+}
+
+.tab.is-selected {
+    height: 100%;
+    position: relative;
+    background: #202226;
+    color: #75b9e7;
+    box-shadow: inset 0 2px 0 #4c9bd2;
+}
+
+.tab img {
+    width: 16px;
+    height: 16px;
+    opacity: .85;
+}
+
+.tab.is-selected img {
+    opacity: 1;
+}
+
+.tabs,
+.tab-panel,
+.tab-panel.is-selected,
+.blocks-wrapper {
+    min-width: 0;
+    min-height: 0;
+}
+
+.tab-panel {
+    background: #202226;
+}
+
+.blocks-wrapper {
+    background: #202226;
+}
+
+.stage-and-target-wrapper {
+    min-width: 330px;
+    padding: 0;
+    gap: 8px;
+}
+
+.target-wrapper {
+    min-height: 150px;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid #3b3e45;
+    border-radius: 7px;
+    background: #292c32;
+}
+
+.extension-button-container {
+    left: 8px;
+    bottom: 8px;
+    width: 44px;
+    height: 40px;
+    border: 1px solid #4c9bd2;
+    border-radius: 6px;
+    background: #347da8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.extension-button-container:before {
+    display: none;
+}
+
+.extension-button:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.add-tab-button {
+    align-self: center;
+    width: 27px;
+    height: 27px;
+    margin: auto 0 auto 5px;
+    padding: 5px;
+    transform: none;
+    border: 1px solid #454a54;
+    border-radius: 5px;
+    background: #30343b;
+}
+
+.add-tab-button:hover {
+    background: #3b414b;
+}
+
+.add-tab-button img {
+    width: 14px;
+    height: 14px;
+    filter: invert(.85);
+}
+
+.watermark {
+    opacity: .55;
+}
+
+@media (max-width: 1100px) {
+    .flex-wrapper {
+        padding: 4px;
+    }
+    .editor-wrapper {
+        margin-right: 4px;
+    }
+    .stage-and-target-wrapper {
+        min-width: 280px;
+    }
+}
