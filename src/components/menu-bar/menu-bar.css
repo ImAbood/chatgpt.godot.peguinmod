@@ -236,3 +236,28 @@
     color: $ui-white !important;
     text-decoration: none;
 }
+
+
+/* Godot-inspired top application bar */
+.menu-bar {
+    background: #292c32;
+    border-bottom: 1px solid #3b3e45;
+    color: #e6e6e6;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+
+[theme="dark"] .menu-bar {
+    background: #292c32;
+}
+
+.menu-bar-item {
+    color: #d4d8df;
+    font-weight: 500;
+    transition: background .12s ease, color .12s ease;
+}
+
+.menu-bar-item.active,
+.menu-bar-item.hoverable:hover {
+    background: #3a3f48;
+    color: #fff;
+}
