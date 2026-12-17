@@ -193,7 +193,7 @@ const GUIComponent = props => {
 
     const handleTabSelect = tabIndex => {
         setExtensionsSubpanel('home');
-        onActivateTab(tabIndex);
+        onActivateTab(tabIndex === 0 ? 1 : tabIndex === 1 ? 0 : 2);
     };
 
     const minWidth = layout.fullSizeMinWidth + Math.max(0, customStageSize.width - layout.referenceWidth);
@@ -355,7 +355,7 @@ const GUIComponent = props => {
                             <Tabs
                                 forceRenderTabPanel
                                 className={tabClassNames.tabs}
-                                selectedIndex={activeTabIndex}
+                                selectedIndex={activeTabIndex === 0 ? 1 : activeTabIndex === 1 ? 0 : 2}
                                 selectedTabClassName={tabClassNames.tabSelected}
                                 selectedTabPanelClassName={tabClassNames.tabPanelSelected}
                                 onSelect={handleTabSelect}
