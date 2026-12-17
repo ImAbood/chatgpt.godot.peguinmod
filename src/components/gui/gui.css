@@ -495,3 +495,60 @@ $fade-out-distance: 15px;
 :global(.blocklyMainBackground) {
     stroke: #343b49;
 }
+
+
+/* Stage and Extensions workspace tabs */
+.add-tab-button {
+    display: none !important;
+}
+.extensions-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 28px;
+    color: #e7eaf0;
+    background: #1b1d24;
+}
+.extensions-panel h2 {
+    margin: 0;
+    color: #f3f6fb;
+    font-size: 1.35rem;
+    font-weight: 650;
+}
+.extensions-panel p {
+    margin: 0;
+    color: #aeb6c5;
+    font-size: .9rem;
+}
+.extensions-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 11px 16px;
+    border: 1px solid #4c9aff;
+    border-radius: 6px;
+    background: #2868ad;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.extensions-action:hover {
+    background: #347cc8;
+}
+.extensions-action img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+}
+.stage-and-target-wrapper {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    overflow: auto;
+    background: #252933;
+}
