@@ -511,6 +511,7 @@ const GUIComponent = props => {
                                 </div>
                                 <div className={styles.sceneDockContent}>
                                     <TargetPane
+                                        className="godot-scene-target-pane"
                                         stageSize={stageSize}
                                         vm={vm}
                                     />
