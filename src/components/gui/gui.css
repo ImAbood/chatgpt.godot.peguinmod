@@ -607,62 +607,12 @@ $fade-out-distance: 15px;
     overflow: auto;
 }
 
-.scene-dock-content .target-pane {
+.scene-dock-content {
     display: flex;
     flex: 1;
-    flex-direction: column;
     min-height: 0;
-    gap: 8px;
-}
-
-.scene-dock-content .sprite-selector {
-    min-height: 0;
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid #3b3e45;
-    border-radius: 5px;
-    background: #202328;
-}
-
-.scene-dock-content .scroll-wrapper {
-    height: calc(100% - 48px);
-}
-
-.scene-dock-content .items-wrapper {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    padding: 7px;
-}
-
-.scene-dock-content .sprite-wrapper {
-    box-sizing: border-box;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    min-height: 74px;
-    margin: 0;
-    padding: 5px;
-    border: 1px solid #3b3e45;
-    border-radius: 4px;
-    background: #2c3037;
-}
-
-.scene-dock-content .sprite-wrapper:hover {
-    border-color: #579ac5;
-    background: #343b45;
-}
-
-.scene-dock-content .stage-selector-wrapper {
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-    padding: 7px;
-    border: 1px solid #3b3e45;
-    border-radius: 5px;
-    background: #202328;
+    padding: 8px;
+    overflow: auto;
 }
 
 .workspace-column {
