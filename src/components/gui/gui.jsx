@@ -3,7 +3,7 @@ import omit from 'lodash.omit';
 import PropTypes from 'prop-types';
 import React from 'react';
 import Draggable from "react-draggable";
-import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
+import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import {connect} from 'react-redux';
 import MediaQuery from 'react-responsive';
 import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
@@ -147,7 +147,6 @@ const GUIComponent = props => {
         onTelemetryModalOptOut,
         showComingSoon,
         stageSizeMode,
-        targetIsStage,
         telemetryModalVisible,
         tipsLibraryVisible,
         usernameModalVisible,
@@ -540,7 +539,6 @@ GUIComponent.propTypes = {
     variablesTabVisible: PropTypes.bool,
     filesTabVisible: PropTypes.bool,
     stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)),
-    targetIsStage: PropTypes.bool,
     telemetryModalVisible: PropTypes.bool,
     tipsLibraryVisible: PropTypes.bool,
     usernameModalVisible: PropTypes.bool,
