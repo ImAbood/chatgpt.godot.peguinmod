@@ -555,3 +555,170 @@ $fade-out-distance: 15px;
         min-width: 280px;
     }
 }
+
+
+/* Godot dock layout: scene tree | workspace | live viewport */
+.editor-wrapper {
+    flex-direction: row;
+    gap: 0;
+}
+
+.scene-dock {
+    display: flex;
+    flex: 0 0 218px;
+    flex-direction: column;
+    min-width: 185px;
+    max-width: 260px;
+    overflow: hidden;
+    border-right: 1px solid #3b3e45;
+    background: #25282e;
+}
+
+.scene-dock-header,
+.stage-dock-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-bottom: 1px solid #3b3e45;
+    background: #2c3037;
+    color: #e1e5eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .55px;
+    text-transform: uppercase;
+}
+
+.scene-dock-header-hint {
+    color: #8d96a4;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .7px;
+}
+
+.scene-dock-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 8px;
+    overflow: auto;
+}
+
+.scene-dock-content .target-pane {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    gap: 8px;
+}
+
+.scene-dock-content .sprite-selector {
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #3b3e45;
+    border-radius: 5px;
+    background: #202328;
+}
+
+.scene-dock-content .scroll-wrapper {
+    height: calc(100% - 48px);
+}
+
+.scene-dock-content .items-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 7px;
+}
+
+.scene-dock-content .sprite-wrapper {
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    min-height: 74px;
+    margin: 0;
+    padding: 5px;
+    border: 1px solid #3b3e45;
+    border-radius: 4px;
+    background: #2c3037;
+}
+
+.scene-dock-content .sprite-wrapper:hover {
+    border-color: #579ac5;
+    background: #343b45;
+}
+
+.scene-dock-content .stage-selector-wrapper {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 7px;
+    border: 1px solid #3b3e45;
+    border-radius: 5px;
+    background: #202328;
+}
+
+.workspace-column {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workspace-column .tabs {
+    min-height: 0;
+}
+
+.stage-and-target-wrapper {
+    flex: 0 1 39%;
+    min-width: 300px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #3b3e45;
+    border-radius: 7px;
+    background: #25282e;
+}
+
+.stage-dock-header {
+    flex: 0 0 38px;
+}
+
+.stage-dock-status {
+    color: #7cc99a;
+    font-size: 9px;
+    letter-spacing: .8px;
+}
+
+.stage-and-target-wrapper > :not(.stage-dock-header) {
+    min-height: 0;
+}
+
+@media (max-width: 1180px) {
+    .scene-dock {
+        flex-basis: 180px;
+        min-width: 160px;
+    }
+    .stage-and-target-wrapper {
+        flex-basis: 35%;
+        min-width: 260px;
+    }
+}
+
+@media (max-width: 960px) {
+    .scene-dock {
+        flex-basis: 150px;
+        min-width: 135px;
+    }
+    .stage-and-target-wrapper {
+        min-width: 220px;
+    }
+}
