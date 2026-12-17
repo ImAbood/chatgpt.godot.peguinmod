@@ -504,6 +504,19 @@ const GUIComponent = props => {
                 <Box className={classNames(styles.bodyWrapper, isPlayground ? styles.bodyWrapperPlayground : null)}>
                     <Box className={styles.flexWrapper}>
                         <Box className={styles.editorWrapper}>
+                            <Box className={styles.sceneDock}>
+                                <div className={styles.sceneDockHeader}>
+                                    <span>Scene</span>
+                                    <span className={styles.sceneDockHeaderHint}>OBJECTS</span>
+                                </div>
+                                <div className={styles.sceneDockContent}>
+                                    <TargetPane
+                                        stageSize={stageSize}
+                                        vm={vm}
+                                    />
+                                </div>
+                            </Box>
+                            <Box className={styles.workspaceColumn}>
                             <Tabs
                                 forceRenderTabPanel
                                 className={tabClassNames.tabs}
@@ -641,12 +654,17 @@ const GUIComponent = props => {
                                     {variablesTabVisible ? <VariablesTab vm={vm} /> : null}
                                 </TabPanel>
                             </Tabs>
+                            </Box>
                             {backpackVisible ? (
                                 <Backpack host={backpackHost} />
                             ) : null}
                         </Box>
 
                         <Box className={classNames(styles.stageAndTargetWrapper, styles[stageSize])}>
+                            <div className={styles.stageDockHeader}>
+                                <span>2D Viewport</span>
+                                <span className={styles.stageDockStatus}>LIVE</span>
+                            </div>
                             <StageWrapper
                                 isFullScreen={isFullScreen}
                                 isRendererSupported={isRendererSupported()}
@@ -654,12 +672,6 @@ const GUIComponent = props => {
                                 stageSize={stageSize}
                                 vm={vm}
                             />
-                            <Box className={styles.targetWrapper}>
-                                <TargetPane
-                                    stageSize={stageSize}
-                                    vm={vm}
-                                />
-                            </Box>
                         </Box>
                     </Box>
                 </Box>
