@@ -633,7 +633,7 @@ const GUIComponent = props => {
                                     </Box>
                                 </TabPanel>
                                 <TabPanel className={tabClassNames.tabPanel}>
-                                    <Box className={styles.stageAndTargetWrapper}>
+                                    <Box className={classNames(styles.stageAndTargetWrapper, styles[stageSize])}>
                                         <StageWrapper
                                             isFullScreen={isFullScreen}
                                             isRendererSupported={isRendererSupported()}
