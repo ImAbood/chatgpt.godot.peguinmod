@@ -202,7 +202,7 @@ const GUIComponent = props => {
 
         return tabOrder;
     };
-    const tabOrder = getTabOrder();
+    const tabOrder = ['code', 'stage', 'extensions'];
     
     const ContextMenuWrapTab = ({ children, ...props }) => {
         const {tabId} = props;
@@ -237,6 +237,12 @@ const GUIComponent = props => {
                 />
             </ContextMenuWrapTab>
         </Tab>);
+    const stageTab = (<Tab className={tabClassNames.tab}>
+        <span>Stage</span>
+    </Tab>);
+    const extensionsTab = (<Tab className={tabClassNames.tab}>
+        <span>Extensions</span>
+    </Tab>);
     const costumesTab = (<Tab className={classNames(tabClassNames.tab, tabOrder.includes('costume') ? null : styles.tabDisabled)} onClick={onActivateCostumesTab}>
             <ContextMenuWrapTab tabId="costume">
                 <img
@@ -300,10 +306,8 @@ const GUIComponent = props => {
 
     const tabPairs = {
         code: codeTab,
-        costume: costumesTab,
-        sound: soundsTab,
-        variable: variablesTab,
-        // file: filesTab,
+        stage: stageTab,
+        extensions: extensionsTab
     };
 
     // For now, rearranging tabs is not supported
@@ -324,7 +328,7 @@ const GUIComponent = props => {
 
     //     return enabledTabs;
     // })();
-    const addTabButtonDisabled = tabOrder.length >= Object.keys(tabPairs).length;
+    const addTabButtonDisabled = true;
 
     const addTabToEditor = (tabId) => {
         const tabOrder = getTabOrder();
@@ -629,16 +633,34 @@ const GUIComponent = props => {
                                     </Box>
                                 </TabPanel>
                                 <TabPanel className={tabClassNames.tabPanel}>
-                                    {costumesTabVisible ? <CostumeTab
-                                        vm={vm}
-                                        isDark={isDark}
-                                    /> : null}
+                                    <Box className={styles.stageAndTargetWrapper}>
+                                        <StageWrapper
+                                            isFullScreen={isFullScreen}
+                                            isRendererSupported={isRendererSupported()}
+                                            isRtl={isRtl}
+                                            stageSize={stageSize}
+                                            vm={vm}
+                                        />
+                                        <Box className={styles.targetWrapper}>
+                                            <TargetPane
+                                                stageSize={stageSize}
+                                                vm={vm}
+                                            />
+                                        </Box>
+                                    </Box>
                                 </TabPanel>
                                 <TabPanel className={tabClassNames.tabPanel}>
-                                    {soundsTabVisible ? <SoundTab vm={vm} /> : null}
-                                </TabPanel>
-                                <TabPanel className={tabClassNames.tabPanel}>
-                                    {variablesTabVisible ? <VariablesTab vm={vm} /> : null}
+                                    <Box className={styles.extensionsPanel}>
+                                        <h2>Extensions</h2>
+                                        <p>Add features and connect new capabilities to your projects.</p>
+                                        <button
+                                            className={styles.extensionsAction}
+                                            onClick={onExtensionButtonClick}
+                                        >
+                                            <img src={addExtensionIcon} draggable={false} />
+                                            Add Extension
+                                        </button>
+                                    </Box>
                                 </TabPanel>
                             </Tabs>
                             {backpackVisible ? (
@@ -646,21 +668,7 @@ const GUIComponent = props => {
                             ) : null}
                         </Box>
 
-                        <Box className={classNames(styles.stageAndTargetWrapper, styles[stageSize])}>
-                            <StageWrapper
-                                isFullScreen={isFullScreen}
-                                isRendererSupported={isRendererSupported()}
-                                isRtl={isRtl}
-                                stageSize={stageSize}
-                                vm={vm}
-                            />
-                            <Box className={styles.targetWrapper}>
-                                <TargetPane
-                                    stageSize={stageSize}
-                                    vm={vm}
-                                />
-                            </Box>
-                        </Box>
+                        
                     </Box>
                 </Box>
                 <DragLayer />
